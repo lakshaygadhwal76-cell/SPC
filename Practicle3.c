@@ -1,4 +1,5 @@
 /*
+
 Print a Continuous Number Triangle Pattern bookmark_border
 Write a C program that accepts an integer N and prints a triangular number pattern using consecutive natural numbers starting from 1.
 

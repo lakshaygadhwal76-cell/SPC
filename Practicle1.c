@@ -1,4 +1,4 @@
-*/
+/*
 Clockwise Spiral Number Matrix bookmark_border
 Problem Statement
 A matrix processing system requires integers to be arranged in a clockwise spiral order.
@@ -23,4 +23,44 @@ Print an N × N matrix containing integers from 1 to N² arranged in clockwise s
 
 Constraints
 1 ≤ N ≤ 20
-  *\
+  */
+
+#include <stdio.h>
+
+int main() {
+    int n;
+    scanf("%d", &n);
+
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+
+            int layer = i;
+            if (j < layer) layer = j;
+            if (n - 1 - i < layer) layer = n - 1 - i;
+            if (n - 1 - j < layer) layer = n - 1 - j;
+
+            int side = n - 2 * layer;
+            int start = n * n - side * side + 1;
+
+            int val;
+
+            if (i == layer)                    // top row
+                val = start + (j - layer);
+
+            else if (j == n - layer - 1)      // right column
+                val = start + (side - 1) + (i - layer);
+
+            else if (i == n - layer - 1)      // bottom row
+                val = start + 2 * (side - 1) + (n - layer - 1 - j);
+
+            else                              // left column
+                val = start + 3 * (side - 1) + (n - layer - 1 - i);
+
+            if (j > 0) printf(" ");
+            printf("%d", val);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}

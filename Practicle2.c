@@ -1,4 +1,4 @@
-
+ 
 // Concentric Number Square Pattern bookmark_border
 // Problem Statement
 // A mathematical visualization system needs to display a square pattern consisting of multiple concentric layers of numbers.
